@@ -3,10 +3,14 @@ const express = require("express");
 const path = require("path");
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
-app.use(express.static(path.join(__dirname, "battle_royale_project")));
+app.use(express.static(__dirname));
+
+app.get("/health", (req, res) => {
+    res.json({ status: "OK", game: "Battle Royale" });
+});
 
 app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Game server running at http://localhost:${PORT}`);
+    console.log(`Game server running on port ${PORT}`);
 });
